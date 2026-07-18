@@ -1,281 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Thought Leadership Wheel</title>
-  <meta name="description" content="Generate one (1) viral AI insight. No experience required. 279,936 possible headlines. Zero possible insights.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@500&display=swap" rel="stylesheet">
-  <style>
-      :root{
-            --paper:#F3EAD3;
-            --paper-dark:#E8DCBE;
-            --ink:#2B2620;
-            --ink-soft:#5C5344;
-            --stamp:#C24A2E;
-            --steel:#2E5A6B;
-            --mustard:#B8860B;
-      }
-      *{box-sizing:border-box; margin:0; padding:0;}
-      body{
-            background:var(--paper);
-            color:var(--ink);
-            font-family:'Libre Franklin', sans-serif;
-            line-height:1.6;
-            min-height:100vh;
-            background-image:radial-gradient(var(--paper-dark) 0.5px, transparent 0.5px);
-            background-size:18px 18px;
-      }
-      .page{max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; text-align:center;}
-      .eyebrow{
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.25em;
-            font-size:13px;
-            color:var(--stamp);
-            border-top:2px solid var(--ink);
-            border-bottom:2px solid var(--ink);
-            display:inline-block;
-            padding:4px 16px;
-            margin-bottom:1rem;
-      }
-      h1{
-            font-family:'Alfa Slab One', serif;
-            font-size:clamp(2rem, 6vw, 3.4rem);
-            line-height:1.05;
-            text-transform:uppercase;
-            letter-spacing:0.01em;
-            margin-bottom:0.6rem;
-      }
-      h1 .tm{font-size:0.35em; vertical-align:super;}
-      .tagline{
-            font-style:italic;
-            font-size:1.05rem;
-            color:var(--ink-soft);
-            margin-bottom:0.35rem;
-      }
-      .counter{
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.12em;
-            font-size:12px;
-            color:var(--steel);
-            margin-bottom:2rem;
-      }
-      .disc-wrap{display:flex; justify-content:center; margin-bottom:0.75rem;}
-      .disc{
-            position:relative;
-            width:min(620px, 94vw);
-            aspect-ratio:1;
-            background:#FBF5E4;
-            border-radius:50%;
-            border:3px solid var(--ink);
-            box-shadow:0 2px 0 var(--ink);
-      }
-      .ring-line{position:absolute; border:1px dashed rgba(43,38,32,0.25); border-radius:50%;}
-      .grommet{
-            position:absolute; top:50%; left:50%; width:22px; height:22px;
-            transform:translate(-50%,-50%);
-            background:var(--mustard);
-            border:3px solid var(--ink);
-            border-radius:50%;
-            z-index:3;
-      }
-      .win{
-            position:absolute;
-            border:2px solid var(--ink);
-            border-radius:5px;
-            padding:5px 10px 8px;
-            cursor:pointer;
-            text-align:center;
-            user-select:none;
-            transition:transform 0.12s ease;
-            z-index:2;
-      }
-      .win:hover{transform:scale(1.03);}
-      .win:focus-visible{outline:3px solid var(--steel); outline-offset:2px;}
-      .win .lbl{
-            display:block;
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.14em;
-            font-size:10px;
-            margin-bottom:2px;
-      }
-      .win .val{
-            display:block;
-            font-size:clamp(12px, 2.4vw, 15px);
-            font-weight:700;
-            line-height:1.25;
-            min-height:1.3em;
-      }
-      .instructions{
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.18em;
-            font-size:12px;
-            color:var(--ink-soft);
-            margin-bottom:2rem;
-      }
-      .output{
-            background:#FBF5E4;
-            border:3px solid var(--ink);
-            box-shadow:4px 4px 0 var(--ink);
-            padding:1.5rem 1.5rem 1.6rem;
-            max-width:640px;
-            margin:0 auto 1.25rem;
-            text-align:left;
-      }
-      .output .lbl{
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.18em;
-            font-size:11px;
-            color:var(--stamp);
-            margin-bottom:6px;
-      }
-      #headline{
-            font-size:clamp(1.05rem, 3vw, 1.3rem);
-            font-weight:700;
-            line-height:1.45;
-      }
-      .btn-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem;}
-      button{
-            font-family:'Oswald', sans-serif;
-            text-transform:uppercase;
-            letter-spacing:0.12em;
-            font-size:14px;
-            padding:12px 26px;
-            background:var(--ink);
-            color:var(--paper);
-            border:3px solid var(--ink);
-            cursor:pointer;
-            transition:transform 0.1s ease;
-      }
-      button:hover{transform:translateY(-2px);}
-      button:active{transform:translateY(0);}
-      button.secondary{background:transparent; color:var(--ink);}
-      button:focus-visible{outline:3px solid var(--steel); outline-offset:2px;}
-      .fine-print{
-            font-size:12px;
-            color:var(--ink-soft);
-            font-style:italic;
-            max-width:520px;
-            margin:0 auto;
-      }
-      .fine-print a{color:var(--steel);}
-      @media (prefers-reduced-motion: reduce){
-            .win, button{transition:none;}
-      }
-    </style>
-  </head>
-  <body>
-    <main class="page">
-        <p class="eyebrow">Pat. pending · No. 279,936</p>p>
-        <h1>The Thought<br>Leadership Wheel<span class="tm">™</span>span></h1>
-      <p class="tagline">Generate one (1) viral AI insight. No experience required.</p>p>
-      <p class="counter">279,936 possible headlines · 0 possible insights</p>p>
-    
-      <div class="disc-wrap">
-          <div class="disc" id="disc" aria-label="Headline generator wheel with seven windows">
-                <div class="ring-line" style="inset:5%;"></div>div>
-                <div class="ring-line" style="inset:12%;"></div>div>
-                <div class="ring-line" style="inset:20%;"></div>div>
-                <div class="ring-line" style="inset:30%;"></div>div>
-                <div class="grommet" aria-hidden="true"></div>div>
-          
-                <div class="win" data-ring="0" role="button" tabindex="0" style="top:8%;  left:36%; width:28%; background:#DCE8EE; color:#1E3D49;"><span class="lbl">1 · Adjective</span>span><span class="val">Sharp</span>span></div>div>
-                <div class="win" data-ring="1" role="button" tabindex="0" style="top:20.5%; left:38%; width:24%; background:#EDE6D2; color:#2B2620;"><span class="lbl">2 · Thing</span>span><span class="val">Insight</span>span></div>div>
-                <div class="win" data-ring="2" role="button" tabindex="0" style="top:33%; left:37%; width:26%; background:#F2E3C0; color:#5C4308;"><span class="lbl">3 · Adverb</span>span><span class="val">Quietly</span>span></div>div>
-                <div class="win" data-ring="3" role="button" tabindex="0" style="top:45.5%; left:26%; width:48%; background:#E4E0EE; color:#2E2650;"><span class="lbl">4 · What it does</span>span><span class="val">Changes Everything About</span>span></div>div>
-                <div class="win" data-ring="4" role="button" tabindex="0" style="top:58%; left:30%; width:40%; background:#F1DCD2; color:#5A2410;"><span class="lbl">5 · Topic</span>span><span class="val">AI Adoption</span>span></div>div>
-                <div class="win" data-ring="5" role="button" tabindex="0" style="top:70.5%; left:33%; width:34%; background:#EEDDE3; color:#54182E;"><span class="lbl">6 · For whom</span>span><span class="val">Top Founders</span>span></div>div>
-                <div class="win" data-ring="6" role="button" tabindex="0" style="top:83%; left:28%; width:44%; background:#DBEAE2; color:#123B2C;"><span class="lbl">7 · Suspense tag</span>span><span class="val">(It's Not What You Think)</span>span></div>div>
-          </div>div>
-      </div>div>
-    
-      <p class="instructions">Spin wheels · Read windows 1–7 · Achieve thought leadership</p>p>
-    
-      <div class="output">
-          <p class="lbl">Your insight, freshly minted</p>p>
-          <p id="headline">The One Sharp Insight That Quietly Changes Everything About AI Adoption for Top Founders (It's Not What You Think)</p>p>
-      </div>div>
-    
-      <div class="btn-row">
-          <button id="spinAll">Spin All Wheels</button>button>
-          <button id="shareBtn">Post This Insight</button>button>
-          <button id="copyBtn" class="secondary">Copy Headline</button>button>
-      </div>div>
-    
-      <p class="fine-print">
-        Click any single window to respin that wheel only — hold the rest of your insight while you audition replacements, exactly as the professionals do.
-        Every combination is pure gold.
-      </p>p>
-      <p class="fine-print" style="margin-top:0.9rem;">
-        Rendered in loving memory of Spy Magazine's buddy-movie generator.
-        A public service of <a href="https://bigleverventures.com">Big Lever Ventures</a>a> — we build AI products instead of posting about them.
-      </p>p>
-    </main>main>
-  
-  <script>
-    const WHEELS=[
-       ["Sharp","Simple","Brutal","Counterintuitive","Uncomfortable","Overlooked"],
-       ["Insight","Truth","Shift","Habit","Mistake","Question"],
-       ["Quietly","Secretly","Silently","Subtly","Finally","Ruthlessly"],
-       ["Changes Everything About","Rewrites the Rules of","Kills","Redefines","Separates Winners in","Unlocks the Future of"],
-       ["AI Adoption","Prompt Engineering","AI Strategy","Building with AI","AI Productivity","Hiring in the AI Era"],
-       ["Top Founders","Elite Operators","Smart CEOs","The Top 1%","Great PMs","Bold Leaders"],
-       ["(It's Not What You Think)","(Most People Miss It)","(VCs Hate It)","(I Wish I'd Known Sooner)","(Save This Post)","(No One Talks About This)"]
-      ];
-    const picks=[0,0,0,0,0,0,0];
-    const wins=[...document.querySelectorAll(".win")];
-    const headlineEl=document.getElementById("headline");
-    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Thought Leadership Wheel</title>
+<meta name="description" content="Generate one (1) viral AI insight. No experience required. 279,936 possible headlines. Zero possible insights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EAD3;
+    --paper-dark:#E8DCBE;
+    --ink:#2B2620;
+    --ink-soft:#5C5344;
+    --stamp:#C24A2E;
+    --steel:#2E5A6B;
+    --mustard:#B8860B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Libre Franklin', sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    background-image:radial-gradient(var(--paper-dark) 0.5px, transparent 0.5px);
+    background-size:18px 18px;
+  }
+  .page{max-width:760px; margin:0 auto; padding:2.5rem 1rem 4rem; text-align:center;}
+  .eyebrow{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.25em;
+    font-size:13px;
+    color:var(--stamp);
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+    display:inline-block;
+    padding:4px 16px;
+    margin-bottom:1rem;
+  }
+  h1{
+    font-family:'Alfa Slab One', serif;
+    font-size:clamp(2rem, 6vw, 3.4rem);
+    line-height:1.05;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin-bottom:0.6rem;
+  }
+  h1 .tm{font-size:0.35em; vertical-align:super;}
+  .tagline{
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    margin-bottom:0.35rem;
+  }
+  .counter{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:12px;
+    color:var(--steel);
+    margin-bottom:2rem;
+  }
+  .disc-wrap{display:flex; justify-content:center; margin-bottom:0.75rem;}
+  .disc{
+    position:relative;
+    width:min(620px, 94vw);
+    aspect-ratio:1;
+    background:#FBF5E4;
+    border-radius:50%;
+    border:3px solid var(--ink);
+    box-shadow:0 2px 0 var(--ink);
+  }
+  .ring-line{position:absolute; border:1px dashed rgba(43,38,32,0.25); border-radius:50%;}
+  .grommet{
+    position:absolute; top:50%; left:50%; width:22px; height:22px;
+    transform:translate(-50%,-50%);
+    background:var(--mustard);
+    border:3px solid var(--ink);
+    border-radius:50%;
+    z-index:3;
+  }
+  .win{
+    position:absolute;
+    border:2px solid var(--ink);
+    border-radius:5px;
+    padding:5px 10px 8px;
+    cursor:pointer;
+    text-align:center;
+    user-select:none;
+    transition:transform 0.12s ease;
+    z-index:2;
+  }
+  .win:hover{transform:scale(1.03);}
+  .win:focus-visible{outline:3px solid var(--steel); outline-offset:2px;}
+  .win .lbl{
+    display:block;
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:10px;
+    margin-bottom:2px;
+  }
+  .win .val{
+    display:block;
+    font-size:clamp(12px, 2.4vw, 15px);
+    font-weight:700;
+    line-height:1.25;
+    min-height:1.3em;
+  }
+  .instructions{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:2rem;
+  }
+  .output{
+    background:#FBF5E4;
+    border:3px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+    padding:1.5rem 1.5rem 1.6rem;
+    max-width:640px;
+    margin:0 auto 1.25rem;
+    text-align:left;
+  }
+  .output .lbl{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:11px;
+    color:var(--stamp);
+    margin-bottom:6px;
+  }
+  #headline{
+    font-size:clamp(1.05rem, 3vw, 1.3rem);
+    font-weight:700;
+    line-height:1.45;
+  }
+  .btn-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem;}
+  button{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:14px;
+    padding:12px 26px;
+    background:var(--ink);
+    color:var(--paper);
+    border:3px solid var(--ink);
+    cursor:pointer;
+    transition:transform 0.1s ease;
+  }
+  button:hover{transform:translateY(-2px);}
+  button:active{transform:translateY(0);}
+  button.secondary{background:transparent; color:var(--ink);}
+  button:focus-visible{outline:3px solid var(--steel); outline-offset:2px;}
+  .fine-print{
+    font-size:12px;
+    color:var(--ink-soft);
+    font-style:italic;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .fine-print a{color:var(--steel);}
+  @media (prefers-reduced-motion: reduce){
+    .win, button{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Pat. pending · No. 279,936</p>
+  <h1>The Thought<br>Leadership Wheel<span class="tm">™</span></h1>
+  <p class="tagline">Generate one (1) viral AI insight. No experience required.</p>
+  <p class="counter">279,936 possible headlines · 0 possible insights</p>
 
-    function headline(){
-        const [adj,unit,adv,tr,topic,subj,tag]=picks.map((p,i)=>WHEELS[i][p]);
-        return "The One "+adj+" "+unit+" That "+adv+" "+tr+" "+topic+" for "+subj+" "+tag;
-    }
-    function render(){ headlineEl.textContent=headline(); }
-    function settle(i){
-        let n; do{ n=Math.floor(Math.random()*6); }while(n===picks[i]);
-        picks[i]=n;
-        wins[i].querySelector(".val").textContent=WHEELS[i][n];
-        render();
-    }
-    function spinRing(i, dur){
-        if(reduceMotion){ settle(i); return; }
-        const valEl=wins[i].querySelector(".val");
-        const end=Date.now()+dur;
-        const iv=setInterval(()=>{
-              if(Date.now()>=end){ clearInterval(iv); settle(i); }
-              else{ valEl.textContent=WHEELS[i][Math.floor(Math.random()*6)]; }
-        },70);
-    }
-    wins.forEach((w,i)=>{
-        w.addEventListener("click",()=>spinRing(i,500));
-        w.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); spinRing(i,500);} });
-    });
-    document.getElementById("spinAll").addEventListener("click",()=>{
-        wins.forEach((w,i)=>spinRing(i, 500 + i*220));
-    });
-    document.getElementById("shareBtn").addEventListener("click",()=>{
-        const text=headline()+"\n\nMinted at "+window.location.href;
-        const url="https://www.linkedin.com/feed/?shareActive=true&text="+encodeURIComponent(text);
-        window.open(url,"_blank","noopener");
-    });
-    const copyBtn=document.getElementById("copyBtn");
-    copyBtn.addEventListener("click",()=>{
-        navigator.clipboard.writeText(headline());
-        copyBtn.textContent="Copied";
-        setTimeout(()=>{copyBtn.textContent="Copy Headline";},1500);
-    });
-  </script>
-  </body>
-</html>html>
-  </script></h1>
-  </body>
-  </style></title>
-  </head>
+  <div class="disc-wrap">
+    <div class="disc" id="disc" aria-label="Headline generator wheel with seven windows">
+      <div class="ring-line" style="inset:5%;"></div>
+      <div class="ring-line" style="inset:12%;"></div>
+      <div class="ring-line" style="inset:20%;"></div>
+      <div class="ring-line" style="inset:30%;"></div>
+      <div class="grommet" aria-hidden="true"></div>
+
+      <div class="win" data-ring="0" role="button" tabindex="0" style="top:8%;  left:36%; width:28%; background:#DCE8EE; color:#1E3D49;"><span class="lbl">1 · Adjective</span><span class="val">Sharp</span></div>
+      <div class="win" data-ring="1" role="button" tabindex="0" style="top:20.5%; left:38%; width:24%; background:#EDE6D2; color:#2B2620;"><span class="lbl">2 · Thing</span><span class="val">Insight</span></div>
+      <div class="win" data-ring="2" role="button" tabindex="0" style="top:33%; left:37%; width:26%; background:#F2E3C0; color:#5C4308;"><span class="lbl">3 · Adverb</span><span class="val">Quietly</span></div>
+      <div class="win" data-ring="3" role="button" tabindex="0" style="top:45.5%; left:26%; width:48%; background:#E4E0EE; color:#2E2650;"><span class="lbl">4 · What it does</span><span class="val">Changes Everything About</span></div>
+      <div class="win" data-ring="4" role="button" tabindex="0" style="top:58%; left:30%; width:40%; background:#F1DCD2; color:#5A2410;"><span class="lbl">5 · Topic</span><span class="val">AI Adoption</span></div>
+      <div class="win" data-ring="5" role="button" tabindex="0" style="top:70.5%; left:33%; width:34%; background:#EEDDE3; color:#54182E;"><span class="lbl">6 · For whom</span><span class="val">Top Founders</span></div>
+      <div class="win" data-ring="6" role="button" tabindex="0" style="top:83%; left:28%; width:44%; background:#DBEAE2; color:#123B2C;"><span class="lbl">7 · Suspense tag</span><span class="val">(It's Not What You Think)</span></div>
+    </div>
+  </div>
+
+  <p class="instructions">Spin wheels · Read windows 1–7 · Achieve thought leadership</p>
+
+  <div class="output">
+    <p class="lbl">Your insight, freshly minted</p>
+    <p id="headline">The One Sharp Insight That Quietly Changes Everything About AI Adoption for Top Founders (It's Not What You Think)</p>
+  </div>
+
+  <div class="btn-row">
+    <button id="spinAll">Spin All Wheels</button>
+    <button id="shareBtn">Post This Insight</button>
+    <button id="copyBtn" class="secondary">Copy Headline</button>
+  </div>
+
+  <p class="fine-print">
+    Click any single window to respin that wheel only — hold the rest of your insight while you audition replacements, exactly as the professionals do.
+    Every combination is pure gold.
+  </p>
+  <p class="fine-print" style="margin-top:0.9rem;">
+    Rendered in loving memory of Spy Magazine's buddy-movie generator.
+    A public service of <a href="https://bigleverventures.com">Big Lever Ventures</a> — we build AI products instead of posting about them.
+  </p>
+</main>
+
+<script>
+const WHEELS=[
+ ["Sharp","Simple","Brutal","Counterintuitive","Uncomfortable","Overlooked"],
+ ["Insight","Truth","Shift","Habit","Mistake","Question"],
+ ["Quietly","Secretly","Silently","Subtly","Finally","Ruthlessly"],
+ ["Changes Everything About","Rewrites the Rules of","Kills","Redefines","Separates Winners in","Unlocks the Future of"],
+ ["AI Adoption","Prompt Engineering","AI Strategy","Building with AI","AI Productivity","Hiring in the AI Era"],
+ ["Top Founders","Elite Operators","Smart CEOs","The Top 1%","Great PMs","Bold Leaders"],
+ ["(It's Not What You Think)","(Most People Miss It)","(VCs Hate It)","(I Wish I'd Known Sooner)","(Save This Post)","(No One Talks About This)"]
+];
+const picks=[0,0,0,0,0,0,0];
+const wins=[...document.querySelectorAll(".win")];
+const headlineEl=document.getElementById("headline");
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function headline(){
+  const [adj,unit,adv,tr,topic,subj,tag]=picks.map((p,i)=>WHEELS[i][p]);
+  return "The One "+adj+" "+unit+" That "+adv+" "+tr+" "+topic+" for "+subj+" "+tag;
+}
+function render(){ headlineEl.textContent=headline(); }
+function settle(i){
+  let n; do{ n=Math.floor(Math.random()*6); }while(n===picks[i]);
+  picks[i]=n;
+  wins[i].querySelector(".val").textContent=WHEELS[i][n];
+  render();
+}
+function spinRing(i, dur){
+  if(reduceMotion){ settle(i); return; }
+  const valEl=wins[i].querySelector(".val");
+  const end=Date.now()+dur;
+  const iv=setInterval(()=>{
+    if(Date.now()>=end){ clearInterval(iv); settle(i); }
+    else{ valEl.textContent=WHEELS[i][Math.floor(Math.random()*6)]; }
+  },70);
+}
+wins.forEach((w,i)=>{
+  w.addEventListener("click",()=>spinRing(i,500));
+  w.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); spinRing(i,500);} });
+});
+document.getElementById("spinAll").addEventListener("click",()=>{
+  wins.forEach((w,i)=>spinRing(i, 500 + i*220));
+});
+document.getElementById("shareBtn").addEventListener("click",()=>{
+  const text=headline()+"\n\nMinted at "+window.location.href;
+  const url="https://www.linkedin.com/feed/?shareActive=true&text="+encodeURIComponent(text);
+  window.open(url,"_blank","noopener");
+});
+const copyBtn=document.getElementById("copyBtn");
+copyBtn.addEventListener("click",()=>{
+  navigator.clipboard.writeText(headline());
+  copyBtn.textContent="Copied";
+  setTimeout(()=>{copyBtn.textContent="Copy Headline";},1500);
+});
+</script>
+</body>
+</html>
