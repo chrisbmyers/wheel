@@ -159,7 +159,7 @@
   button.secondary{background:transparent; color:var(--ink);}
   button:focus-visible{outline:3px solid var(--steel); outline-offset:2px;}
   .fine-print{
-    font-size:12px;
+    font-size:18px;
     color:var(--ink-soft);
     font-style:italic;
     max-width:520px;
@@ -263,6 +263,12 @@ document.getElementById("spinAll").addEventListener("click",()=>{
 });
 document.getElementById("shareBtn").addEventListener("click",()=>{
   const text=headline()+"\n\nMinted at "+window.location.href;
+  // LinkedIn's shareActive composer prefill only works on desktop web; on
+  // touch devices use the native share sheet instead.
+  if(navigator.share && matchMedia("(pointer: coarse)").matches){
+    navigator.share({text}).catch(()=>{});
+    return;
+  }
   const url="https://www.linkedin.com/feed/?shareActive=true&text="+encodeURIComponent(text);
   window.open(url,"_blank","noopener");
 });
