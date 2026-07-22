@@ -75,6 +75,11 @@
     box-shadow:0 2px 0 var(--ink);
   }
   .ring-line{position:absolute; border:1px dashed rgba(43,38,32,0.25); border-radius:50%;}
+  @keyframes ringspin{ to{ transform:rotate(360deg); } }
+  .disc.spinning .ring-line{ animation:ringspin 0.9s linear infinite; }
+  .disc.spinning .ring-line:nth-child(2){ animation-duration:1.3s; animation-direction:reverse; }
+  .disc.spinning .ring-line:nth-child(3){ animation-duration:0.7s; }
+  .disc.spinning .ring-line:nth-child(4){ animation-duration:1.6s; animation-direction:reverse; }
   .grommet{
     position:absolute; top:50%; left:50%; width:22px; height:22px;
     transform:translate(-50%,-50%);
@@ -168,6 +173,7 @@
   .fine-print a{color:var(--steel);}
   @media (prefers-reduced-motion: reduce){
     .win, button{transition:none;}
+    .disc.spinning .ring-line{animation:none;}
   }
 </style>
 </head>
@@ -245,12 +251,19 @@ function settle(i){
   wins[i].querySelector(".val").textContent=WHEELS[i][n];
   render();
 }
+const disc=document.getElementById("disc");
+let activeSpins=0;
 function spinRing(i, dur){
   if(reduceMotion){ settle(i); return; }
+  activeSpins++;
+  disc.classList.add("spinning");
   const valEl=wins[i].querySelector(".val");
   const end=Date.now()+dur;
   const iv=setInterval(()=>{
-    if(Date.now()>=end){ clearInterval(iv); settle(i); }
+    if(Date.now()>=end){
+      clearInterval(iv); settle(i);
+      if(--activeSpins<=0){ activeSpins=0; disc.classList.remove("spinning"); }
+    }
     else{ valEl.textContent=WHEELS[i][Math.floor(Math.random()*6)]; }
   },70);
 }
